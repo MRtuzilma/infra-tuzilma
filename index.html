@@ -582,6 +582,23 @@ table.um td,table.um th{overflow-wrap:break-word}
 .kinfo>span{display:flex;align-items:center;gap:5px}
 .kmsg{font-size:12.5px;color:var(--muted);overflow-wrap:anywhere}
 .kmsg.err{color:var(--bad)}
+.smh{display:inline-flex;align-items:center;gap:4px;margin-top:4px;font:inherit;font-size:12px;font-weight:600;padding:3px 8px;border-radius:999px;border:1px solid color-mix(in srgb,var(--ok) 45%,transparent);background:color-mix(in srgb,var(--ok) 10%,var(--surface));color:var(--ok);cursor:pointer;white-space:nowrap}
+.smh.on{cursor:default;opacity:.85}.smh .ic{width:13px;height:13px}
+.smneed{list-style:none;margin:8px 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.smn{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}.smn.ok{opacity:.7}.smnb{min-width:0;flex:1}
+.smst{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;white-space:nowrap;flex:none}
+.smst.ok{background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok)}.smst.bad{background:var(--bad-bg);color:var(--bad)}.smst.warn{background:var(--warn-bg);color:var(--warn)}.smst .ic{width:13px;height:13px}
+.smdrop{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:26px 16px;border:2px dashed var(--field-line);border-radius:14px;cursor:pointer;background:var(--field)}
+.smdrop.on,.smdrop:hover{border-color:var(--brand);background:var(--brand-soft)}.smdrop input{position:absolute;width:1px;height:1px;opacity:0}.smdrop>.ic{width:28px;height:28px;color:var(--brand)}
+.smform{display:flex;flex-direction:column;gap:10px}.smfile{display:flex;align-items:center;gap:6px;flex-wrap:wrap;overflow-wrap:anywhere}
+.smauto{display:inline-block;margin-top:3px;font-size:11.5px;font-weight:600;color:var(--warn)}
+.smunit{padding:10px 12px;border-radius:10px;background:var(--brand-soft);font-size:14px}.smunit .fine{margin-left:4px}
+.smlist{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.smi{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;background:var(--surface);min-width:0}
+.smi.old{border-color:color-mix(in srgb,var(--bad) 55%,transparent);background:var(--bad-bg)}.smi.old .smh1 b{color:var(--bad)}
+.smh1{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}.smh1 b{overflow-wrap:anywhere;min-width:0}
+.smmeta{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--muted)}.smmeta b{color:var(--ink);font-weight:600}.smmeta .bad{color:var(--bad);font-weight:600}
+.smconf{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px;color:var(--bad);font-weight:600}.btn.dangerg{color:var(--bad)}
 .hlbox{display:flex;flex-direction:column;gap:8px;min-width:0}
 .hlrow{display:grid;grid-template-columns:14px minmax(0,1fr) 96px 36px;gap:4px 8px;align-items:center}.hlrow .hlm2{grid-column:2/4;text-align:left;font-size:12px}.hlrow .hlm2:empty{display:none}
 .hldot{display:inline-block;width:12px;height:12px;border-radius:3px;flex:none;margin-right:6px;vertical-align:-1px}.hlrow .hldot{margin:0}
@@ -1196,7 +1213,8 @@ const PAGES=[
  {hr:14,k:'qoshimcha',sheet:'Byudjet',name:"Qo'shimcha",title:"Qo'shimcha materiallar",tot:'G117',pdfTitle:"Hududda byudjet hisobidan amalga oshiriladigan kichik obyektlar"},
  {k:'obyektlar',sheet:'Bino',name:'Obyektlar va LOTlar',title:'Obyektlar va LOTlar',otot:'S4'},
  {k:'malumot',name:"Hudud ko'rsatkichlari",title:"Hudud ko'rsatkichlari"},
- {k:'narxlar',name:'Narxlar bazasi'}
+ {k:'narxlar',name:'Narxlar bazasi'},
+ {k:'smetalar',name:'Smetalar bazasi'}
 ];
 const LS_KEY='infra-hisob-v2';
 let hf=null,over={},dirty=false,page=PAGES[0];
@@ -1231,6 +1249,7 @@ function qrow(lab,ctl,o){o=o||{};
   return h('div',{class:'q'},h(o.for?'label':'div',{class:'ql',for:o.for},h('span',{class:'qi'},icon(o.icon||qIcon(lab,o.auto))),h('span',null,lab,o.opt?h('span',{class:'opt'}," · ixtiyoriy"):null)),
     h('div',{class:'qc'},ctl,o.hint?h('span',{class:'hint'},o.hint):null,o.err||null));
 }
+Object.assign(ICON,{smetalar:'M6 3h9l4 4v14H6z M14 3v5h5 M9 12h7 M9 15h7 M9 18h4',doc:'M8 4h8v3H8z M6 6H5v15h14V6h-1 M8 12h8 M8 16h5',trash:'M4 7h16 M9 7V4h6v3 M6 7l1 13h10l1-13 M10 11v6 M14 11v6'});
 function icon(k,pre){const NS='http://www.w3.org/2000/svg',s=document.createElementNS(NS,'svg');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('class',pre?'ic pre':'ic');s.setAttribute('aria-hidden','true');const p=document.createElementNS(NS,'path');p.setAttribute('d',ICON[k]||'');s.appendChild(p);return s}
 const h=(tag,a,...kids)=>{const e=document.createElement(tag);if(a)for(const k in a){const v=a[k];if(v==null||v===false)continue;if(k==='class')e.className=v;else if(k.startsWith('on'))e.addEventListener(k.slice(2),v);else if(k==='value')e.value=v;else if(k==='checked')e.checked=!!v;else e.setAttribute(k,v===true?'':v)}for(const c of kids.flat(3)){if(c==null||c===false||c==='')continue;e.append(c.nodeType?c:document.createTextNode(String(c)))}return e};
 
@@ -1279,7 +1298,7 @@ function applyOver(next){
   });
   over=next;
 }
-const BUILD_ID='1796067861';
+const BUILD_ID='1796207072';
 (function(){if(BUILD_ID.indexOf('BUILD')>=0||!/^https?:$/.test(location.protocol))return;
   fetch(location.pathname.replace(/[^/]*$/,'')+'version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const v=(t.match(/\d{9,}/)||[])[0];
     if(!v||+v<=+BUILD_ID)return;let k=0;try{k=+sessionStorage.getItem('infra-upd')||0}catch(e){}
@@ -1830,6 +1849,147 @@ function binoPage(p){
   return out;
 }
 
+/* ===== Smetalar bazasi: ready estimates uploaded by the user, shared by every project.
+   A smeta stops counting a year after it was uploaded or a year after it was drawn up, whichever comes first. ===== */
+let smetas=[];
+const SM_DAY=864e5,SM_LIFE=365;
+const smDate=s=>{if(!s)return null;const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s);return m?Date.UTC(+m[1],+m[2]-1,+m[3]):null};
+const smFmt=ms=>{if(ms==null)return '—';const d=new Date(ms),p=n=>String(n).padStart(2,'0');return p(d.getDate())+'.'+p(d.getMonth()+1)+'.'+d.getFullYear()};
+function smState(z){const up=z.at+SM_LIFE*SM_DAY,dd=smDate(z.d),mk=dd==null?Infinity:dd+SM_LIFE*SM_DAY,until=Math.min(up,mk),now=Date.now();
+  return {until,old:now>=until,why:now>=mk&&now>=up?'tuzilganiga va yuklanganiga 1 yildan oshdi':now>=mk?'tuzilganiga 1 yildan oshdi':now>=up?'yuklanganiga 1 yildan oshdi':'',days:Math.ceil((until-now)/SM_DAY)}}
+const smUnit=z=>z&&z.sum>0&&z.q>0?Math.round(z.sum/z.q):null;
+async function smSave(fn){const d=await STORE[backend].save(x=>{x.smeta=Array.isArray(x.smeta)?x.smeta:[];fn(x.smeta)});smetas=Array.isArray(d.smeta)?d.smeta:[];return smetas}
+/* what a smeta can price: building rates, yard works, and every row of the price base */
+function smTargets(){const o=[];
+  LOTCAT.forEach((c,i)=>o.push({k:'LotNarx!B'+(1+i),g:'Bino qurilishi (1 m² narxi)',n:c.t,u:'m²'}));
+  LOTSITE.forEach((c,i)=>o.push({k:'LotNarx!B'+(30+i),g:'Obyekt hovlisi ishlari',n:c.t.replace(/, 1 (m²|kW)$/,''),u:c.k==='quyosh'?'kW':'m²'}));
+  const sh=SH.Baza;for(let r=5;r<=sh.rows;r++){const nm=V('Baza','C'+r);if(!nm)continue;o.push({k:'Baza!E'+r,g:'Narxlar bazasi'+(V('Baza','B'+r)?' — '+V('Baza','B'+r):''),n:String(nm),u:String(V('Baza','D'+r)||'')})}
+  return o}
+const smTgt=k=>k?smTargets().find(t=>t.k===k)||null:null;
+function smCurPrice(k){const [s,c]=k.split('!'),v=N(s,c);if(v!==null)return v;if(s==='LotNarx'){const i=+c.slice(1);return i<30?(LOTCAT[i-1]||{}).rate:(LOTSITE[i-30]||{}).rate}return null}
+const smValid=k=>smetas.filter(z=>z.t===k&&smUnit(z)&&!smState(z).old).sort((a,b)=>b.at-a.at);
+function smApply(z){const u=smUnit(z);if(!u||!z.t)return;const [s,c]=z.t.split('!');commit(s,c,u);if(s==='Baza')commit('Baza','H'+c.slice(1),todaySerial());
+  const t=smTgt(z.t);ui.smMsg='«'+(t?t.n:'')+'» narxi smetadan olindi: '+som(u)+' so‘m'+(t&&t.u?' / '+t.u:'')+'. Loyihani saqlashni unutmang.';render()}
+/* a small button beside a price: the price from the newest valid smeta, one click to use it */
+function smetaHint(k){const v=smValid(k);if(!v.length)return null;const z=v[0],u=smUnit(z),cur=smCurPrice(k),same=cur!=null&&Math.abs(cur-u)<1;
+  return h('button',{type:'button',class:'smh'+(same?' on':''),title:'«'+z.n+'» smetasi ('+smFmt(smDate(z.d)||z.at)+')'+(v.length>1?' · yana '+(v.length-1)+' ta smeta bor':''),onclick:()=>{if(!same)smApply(z)}},icon('smetalar',1),same?'Smeta narxi ✓':'Smetadan: '+som(u))}
+/* which smetas the open project needs, the costliest first */
+function smNeed(){const m={},add=(k,c,sec)=>{if(!(c>0))return;const o=m[k]||(m[k]={k,c:0,s:[]});o.c+=c;if(sec&&!o.s.includes(sec))o.s.push(sec)};
+  PAGES.filter(p=>p.hr&&p.sheet&&SH[p.sheet]).forEach(p=>{const sh=SH[p.sheet];for(let r=1;r<=sh.rows;r++){const bz=N(p.sheet,'N'+r),g=N(p.sheet,'G'+r);if(bz&&g>0&&V('Baza','C'+(bz+4)))add('Baza!E'+(bz+4),g,p.name)}});
+  const F={yashil:'green',hovuz:'pool',yol:'road',trot:'trot',quyosh:'solar'};
+  LOTROWS.filter(lotUsed).forEach(r=>{let d;try{d=lotData(r)}catch(e){return}const i=LOTCAT.findIndex(c=>c.k===d.cat.k);if(i>=0)add('LotNarx!B'+(1+i),d.c.build,'LOTlar');LOTSITE.forEach((c,j)=>add('LotNarx!B'+(30+j),d.c[F[c.k]],'LOTlar'))});
+  return Object.values(m).sort((a,b)=>b.c-a.c)}
+const smAsk=t=>t.k.startsWith('LotNarx!B')&&+t.k.slice(9)<30?'«'+t.n+'» turidagi bino qurilishi smetasi — umumiy maydoni (m²) ko‘rsatilgan bo‘lsin'
+  :t.k.startsWith('LotNarx')?'«'+t.n+'» ishlari smetasi — hajmi ('+t.u+') ko‘rsatilgan bo‘lsin'
+  :'«'+t.n+'» bo‘yicha smeta — ish hajmi'+(t.u?' ('+t.u+')':'')+' va umumiy summasi ko‘rsatilgan bo‘lsin';
+/* ---- reading xlsx / docx without a library: a zip reader and the sheet XML ---- */
+async function smUnzip(buf,want){const u=new Uint8Array(buf),dv=new DataView(buf),td=new TextDecoder();let e=-1;
+  for(let i=u.length-22;i>=Math.max(0,u.length-70000);i--)if(dv.getUint32(i,true)===0x06054b50){e=i;break}if(e<0)return {};
+  const n=dv.getUint16(e+10,true);let p=dv.getUint32(e+16,true);const out={};
+  for(let k=0;k<n&&p+46<=u.length;k++){if(dv.getUint32(p,true)!==0x02014b50)break;const meth=dv.getUint16(p+10,true),cs=dv.getUint32(p+20,true),nl=dv.getUint16(p+28,true),xl=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),lo=dv.getUint32(p+42,true);
+    const name=td.decode(u.subarray(p+46,p+46+nl));p+=46+nl+xl+cl;if(!want(name))continue;
+    const st=lo+30+dv.getUint16(lo+26,true)+dv.getUint16(lo+28,true),raw=u.subarray(st,st+cs);let data=null;
+    if(meth===0)data=raw;else if(meth===8&&typeof DecompressionStream!=='undefined'){try{data=new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer())}catch(er){data=null}}
+    if(data)out[name]=td.decode(data)}
+  return out}
+async function smRows(file){const buf=await file.arrayBuffer(),ext=(file.name.split('.').pop()||'').toLowerCase(),P=s=>new DOMParser().parseFromString(s,'application/xml'),rows=[];
+  if(ext==='xlsx'||ext==='xlsm'){const f=await smUnzip(buf,n=>n==='xl/sharedStrings.xml'||/^xl\/worksheets\/sheet\d+\.xml$/.test(n));
+    const ss=f['xl/sharedStrings.xml']?[...P(f['xl/sharedStrings.xml']).getElementsByTagName('si')].map(si=>[...si.getElementsByTagName('t')].map(t=>t.textContent).join('')):[];
+    Object.keys(f).filter(n=>n.includes('worksheets')).sort((a,b)=>parseInt(a.replace(/\D/g,''))-parseInt(b.replace(/\D/g,''))).slice(0,4).forEach(n=>{
+      [...P(f[n]).getElementsByTagName('row')].slice(0,6000).forEach(rw=>{rows.push([...rw.getElementsByTagName('c')].map(c=>{const t=c.getAttribute('t'),v=c.getElementsByTagName('v')[0];
+        if(t==='s')return v?ss[+v.textContent]||'':'';if(t==='inlineStr')return c.textContent;if(t==='str'||t==='b'||t==='e')return v?v.textContent:'';const x=v?parseFloat(v.textContent):NaN;return isNaN(x)?(v?v.textContent:''):x}))})})}
+  else if(ext==='docx'){const f=await smUnzip(buf,n=>n==='word/document.xml');if(f['word/document.xml'])[...P(f['word/document.xml']).getElementsByTagName('w:p')].forEach(p=>{const t=[...p.getElementsByTagName('w:t')].map(x=>x.textContent).join('');if(t.trim())rows.push([t])})}
+  else if(ext==='csv'||ext==='txt'){new TextDecoder().decode(buf).split(/\r?\n/).slice(0,6000).forEach(l=>rows.push(l.split(/[;\t]/)))}
+  return rows}
+const smNums=v=>{if(typeof v==='number')return [v];const s=String(v||''),o=[];(s.match(/\d{1,3}(?:[   ]\d{3})+(?:[.,]\d+)?|\d+(?:[.,]\d+)?/g)||[]).forEach(t=>{const x=parseFloat(t.replace(/[   ]/g,'').replace(',','.'));if(!isNaN(x))o.push(x)});return o};
+/* the total, the date and the title, guessed from the table; the user checks them before saving */
+function smGuess(rows,fname){const lines=rows.map(r=>r.filter(v=>v!==null&&v!=='').map(String).join(' ').replace(/\s+/g,' ').trim()),all=lines.join('\n'),out={};
+  const thou=/тыс\.?\s*(сум|сўм|руб)|ming\s*so.?m|минг\s*сўм/i.test(all),mlnU=/млн\.?\s*(сум|сўм)|mln\.?\s*so.?m/i.test(all)&&!thou,mul=thou?1000:mlnU?1e6:1;
+  const KEY=/(всего|итого|жами|jami|hammasi|сметн\w* стоимост|смета қиймати|umumiy qiymat|умумий қиймат|общая стоимость)/i;let best=null;
+  rows.forEach((r,i)=>{const L=lines[i];if(!KEY.test(L))return;const vat=/(ндс|qqs|ққс|с учетом|bilan)/i.test(L);r.forEach(v=>smNums(v).forEach(x=>{if(x<1000/mul||(x>=1900&&x<=2100&&Number.isInteger(x)))return;const sc=x*(vat?1.0001:1);if(!best||sc>best.s)best={s:sc,v:x,L}}))});
+  if(best){out.sum=Math.round(best.v*mul);out.sumL=best.L.slice(0,140);out.mul=mul}
+  const PK=/(в ценах|narxlarida|нархларида|holatiga|ҳолатига|по состоянию|в текущих ценах)/i,yNow=new Date().getFullYear(),DK=/(составлен|tuzil|в ценах|narxlarida|нархларида|holatiga|ҳолатига|по состоянию|дата|sana|сана|утверж)/i,ds=[];
+  lines.forEach(L=>{const re=/(\d{1,2})[.\/-](\d{1,2})[.\/-](\d{4})/g;let m;while((m=re.exec(L))){const d=+m[1],mo=+m[2],y=+m[3];if(d>=1&&d<=31&&mo>=1&&mo<=12&&y>=2000&&y<=yNow+1)ds.push({t:Date.UTC(y,mo-1,d),k:PK.test(L)?2:DK.test(L)?1:0})}
+    const q=/(в ценах|narxlarida|нархларида)[^0-9]{0,30}(\d{4})/i.exec(L);if(q&&+q[2]>=2000&&+q[2]<=yNow+1)ds.push({t:Date.UTC(+q[2],0,1),k:1})});
+  const now=Date.now(),okd=ds.filter(z=>z.t<=now+SM_DAY),pick=okd.sort((a,b)=>b.k-a.k||b.t-a.t)[0];
+  if(pick){const d=new Date(pick.t);out.d=d.getUTCFullYear()+'-'+String(d.getUTCMonth()+1).padStart(2,'0')+'-'+String(d.getUTCDate()).padStart(2,'0')}
+  const nm=lines.find(L=>L.length>8&&L.length<220&&/(смет|smeta|сводн|ресурсн|хисоб|hisob-kitob)/i.test(L));out.n=(nm||fname.replace(/\.[^.]+$/,'')).slice(0,200);
+  return out}
+const smB64=s=>{const b=atob(s.slice(s.indexOf(',')+1)),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u};
+async function smDownload(z){try{const u=await PL.get(z.f.k);if(!u){ui.smMsg='Fayl topilmadi.';render();return}const mt=(/^data:([^;,]+)/.exec(u)||[])[1]||'application/octet-stream';
+    await dl.save({filename:z.f.n,data:new Blob([smB64(u)],{type:mt})})}catch(e){if(!(e&&/declin|cancel|abort/i.test(String(e.code||e.message))))ui.smMsg='Faylni saqlab bo‘lmadi.';render()}}
+async function smPick(file){if(!file)return;if(file.size>12*1024*1024){ui.smMsg='Fayl juda katta (12 MB dan oshmasin).';render();return}
+  ui.smF={busy:1,fn:file.name};render();let g={};try{const rows=await smRows(file);if(rows.length)g=smGuess(rows,file.name)}catch(e){}
+  const url=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=()=>no(r.error);r.readAsDataURL(file)});
+  ui.smF={file:{n:file.name,s:file.size,url},n:g.n||file.name.replace(/\.[^.]+$/,''),d:g.d||'',sum:g.sum||null,t:'',q:null,note:'',auto:g};render()}
+async function smCommit(){const F=ui.smF;if(!F||F.busy)return;const nm=(F.n||'').trim();if(!nm){ui.smErr='Smeta nomini yozing.';render();return}if(!(F.sum>0)){ui.smErr='Smetaning umumiy summasini yozing.';render();return}
+  if(F.t&&!(F.q>0)){ui.smErr='Tanlangan narx uchun ish hajmini yozing — 1 birlik narxi shundan chiqadi.';render();return}
+  ui.smErr='';F.busy=1;render();
+  try{let f=F.old?F.old.f:null;const id=F.old?F.old.id:'s'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+    if(F.file){const k='smeta-'+id+'-'+Date.now().toString(36);await PL.put(k,F.file.url);f={k,n:F.file.n,s:F.file.s};if(F.old&&F.old.f)PL.del(F.old.f.k)}
+    const rec={id,n:nm,f,at:F.old?F.old.at:Date.now(),d:F.d||null,sum:Math.round(F.sum),t:F.t||null,q:F.t?F.q:null,note:(F.note||'').trim()};
+    await smSave(a=>{const i=a.findIndex(z=>z.id===id);if(i>=0)a[i]=rec;else a.unshift(rec)});ui.smF=null;ui.smMsg='«'+nm+'» smetasi saqlandi.'}
+  catch(e){F.busy=0;ui.smErr='Saqlab bo‘lmadi: internetni tekshirib, qayta urinib ko‘ring.'}render()}
+async function smDelete(z){ui.smDel=null;try{await smSave(a=>{const i=a.findIndex(x=>x.id===z.id);if(i>=0)a.splice(i,1)});if(z.f)PL.del(z.f.k);ui.smMsg='«'+z.n+'» o‘chirildi.'}catch(e){ui.smMsg='O‘chirib bo‘lmadi, qayta urinib ko‘ring.'}render()}
+function smForm(){const F=ui.smF;if(F.busy&&!F.file&&!F.old)return h('p',{class:'fine'},'«'+F.fn+'» o‘qilmoqda…');
+  const T=smTargets(),t=smTgt(F.t),A=F.auto||{},u=F.t&&F.sum>0&&F.q>0?Math.round(F.sum/F.q):null,cur=F.t?smCurPrice(F.t):null;
+  const groups={};T.forEach(x=>{(groups[x.g]=groups[x.g]||[]).push(x)});
+  const sel=h('select',{class:'in',id:'sm-t',onchange:e=>{F.t=e.target.value;render()}},h('option',{value:''},'— Tanlanmagan (faqat ma’lumot uchun) —'),...Object.keys(groups).map(g=>h('optgroup',{label:g},...groups[g].map(x=>h('option',{value:x.k},x.n+(x.u?' ('+x.u+')':''))))));sel.value=F.t||'';
+  const autoNote=k=>A[k]!=null&&A[k]!==''&&F[k]===A[k]?h('span',{class:'smauto'},'faylidan topildi — tekshiring'):null;
+  return h('div',{class:'smform'},
+    F.file?h('div',{class:'smfile'},icon('smetalar',1),h('b',null,F.file.n),h('span',{class:'fine'},' · '+(F.file.s/1048576).toFixed(2)+' MB')):F.old?h('div',{class:'smfile'},icon('pencil',1),'Tahrirlash: ',h('b',null,F.old.f?F.old.f.n:F.old.n)):null,
+    h('div',{class:'qs'},
+      qrow('Smeta nomi',h('input',{class:'in',type:'text',id:'sm-n',value:F.n||'',oninput:e=>{F.n=e.target.value}}),{for:'sm-n',icon:'pencil'}),
+      qrow('Smeta tuzilgan sana',h('div',null,h('input',{class:'in',type:'date',id:'sm-d',value:F.d||'',max:new Date().toISOString().slice(0,10),onchange:e=>{F.d=e.target.value;render()}}),autoNote('d')),{for:'sm-d',icon:'calendar',hint:'Smeta qaysi sanadagi narxlarda tuzilgan. Shu sanadan 1 yil o‘tgach smeta ishlatilmaydi.'}),
+      qrow('Umumiy summa (QQS bilan), so‘m',h('div',null,h('input',{class:'in',type:'text',inputmode:'decimal',id:'sm-s',value:F.sum!=null?nUz(F.sum,'#,##0'):'',onchange:e=>{const v=parseNum(e.target.value);F.sum=v==null?null:v;render()}}),autoNote('sum'),A.sumL&&F.sum===A.sum?h('div',{class:'fine'},'Qator: «'+A.sumL+'»'+(A.mul>1?' — summa «'+(A.mul===1000?'ming':'mln')+' so‘m»da yozilgan, so‘mga aylantirildi':'')):null),{for:'sm-s',icon:'money'}),
+      qrow('Qaysi narx uchun',sel,{for:'sm-t',icon:'narxlar',hint:'Smetadagi ish turi saytdagi qaysi narxga to‘g‘ri keladi. Tanlasangiz, «Narxlar bazasi»da shu narx yonida «Smetadan» tugmasi chiqadi.'}),
+      F.t?qrow('Ish hajmi'+(t&&t.u?', '+t.u:''),h('div',{class:'qtyin'},h('input',{class:'in',type:'text',inputmode:'decimal',id:'sm-q',value:F.q!=null?nUz(F.q,'#,##0.##'):'',placeholder:'masalan: 1 250',onchange:e=>{const v=parseNum(e.target.value);F.q=v==null?null:v;render()}}),h('span',{class:'unit'},t?t.u:'')),{for:'sm-q',icon:'area',hint:'Smetadagi ish hajmi shu birlikda: masalan, bino uchun umumiy maydon m², kabel uchun uzunlik.'}):null,
+      qrow('Izoh',h('input',{class:'in',type:'text',id:'sm-c',value:F.note||'',placeholder:'masalan: pudratchi, obyekt nomi, ekspertiza xulosasi raqami',oninput:e=>{F.note=e.target.value}}),{for:'sm-c',icon:'pencil',opt:true})),
+    u?h('div',{class:'smunit'},'1 '+(t?t.u||'birlik':'birlik')+' narxi: ',h('b',null,som(u)+' so‘m'),cur!=null?h('span',{class:'fine'},' · saytdagi hozirgi narx: '+som(cur)+' so‘m ('+(u>=cur?'+':'')+nUz((u-cur)/cur*100,'#,##0.#')+'%)'):null):null,
+    ui.smErr?h('p',{class:'kmsg err',role:'alert'},ui.smErr):null,
+    h('div',{class:'mkrow'},h('button',{class:'btn primary',type:'button',disabled:!!F.busy,onclick:smCommit},icon('save',1),F.busy?'Saqlanmoqda…':'Saqlash'),h('button',{class:'btn ghost',type:'button',onclick:()=>{ui.smF=null;ui.smErr='';render()}},'Bekor qilish')))}
+function smCard(z){const S=smState(z),t=smTgt(z.t),u=smUnit(z),cur=z.t?smCurPrice(z.t):null,same=u&&cur!=null&&Math.abs(cur-u)<1;
+  return h('div',{class:'smi'+(S.old?' old':'')},
+    h('div',{class:'smh1'},h('b',null,z.n),S.old?h('span',{class:'smst bad'},icon('warn',1),'Eskirgan — ishlatilmaydi'):h('span',{class:'smst ok'},icon('check',1),S.days<=30?'Amalda · '+S.days+' kun qoldi':'Amalda')),
+    h('div',{class:'smmeta'},
+      h('span',null,'Yuklangan: ',h('b',null,fmtWhen(z.at))),h('span',null,'Tuzilgan: ',h('b',null,z.d?smFmt(smDate(z.d)):'ko‘rsatilmagan')),
+      h('span',null,'Summa: ',h('b',null,som(z.sum)+' so‘m')),h('span',{class:S.old?'bad':null},S.old?'Sabab: '+S.why:'Amal qiladi: '+smFmt(S.until)+' gacha')),
+    t?h('div',{class:'smmeta'},h('span',null,'Narx: ',h('b',null,t.n)),z.q?h('span',null,'Hajmi: ',h('b',null,nUz(z.q,'#,##0.##')+' '+t.u)):null,u?h('span',null,'1 '+(t.u||'birlik')+': ',h('b',null,som(u)+' so‘m')):null,cur!=null?h('span',{class:'fine'},'saytda: '+som(cur)):null):h('div',{class:'smmeta fine'},'Hech qaysi narxga bog‘lanmagan'),
+    z.note?h('div',{class:'fine'},z.note):null,
+    h('div',{class:'mkrow'},
+      z.f?h('button',{class:'btn',type:'button',onclick:()=>smDownload(z)},icon('down',1),z.f.n.length>34?z.f.n.slice(0,33)+'…':z.f.n):null,
+      !S.old&&u&&t?h('button',{class:'btn'+(same?'':' primary'),type:'button',disabled:same,onclick:()=>smApply(z)},icon('narxlar',1),same?'Narxda ishlatilgan ✓':'Narxga qo‘llash'):null,
+      h('button',{class:'btn ghost',type:'button',onclick:()=>{ui.smF={old:z,n:z.n,d:z.d||'',sum:z.sum,t:z.t||'',q:z.q,note:z.note||''};ui.smErr='';render();const e=$('smup');if(e)e.scrollIntoView({block:'start'})}},icon('pencil',1),'Tahrirlash'),
+      ui.smDel===z.id?h('span',{class:'smconf'},'O‘chirilsinmi? Fayl ham o‘chadi. ',h('button',{class:'btn danger',type:'button',onclick:()=>smDelete(z)},'Ha, o‘chirish'),h('button',{class:'btn ghost',type:'button',onclick:()=>{ui.smDel=null;render()}},'Yo‘q'))
+        :h('button',{class:'btn ghost'+(S.old?' dangerg':''),type:'button',onclick:()=>{ui.smDel=z.id;render()}},icon('trash',1),'O‘chirish')))}
+function smetaPage(){const out=[h('div',{class:'pagehead'},h('h2',null,'Smetalar bazasi',icon('smetalar')),h('p',null,'Tayyor smetalarni shu yerga yuklang. Ular barcha loyihalar uchun umumiy saqlanadi va narxlarni shakllantirishda ishlatiladi. Yuklanganiga yoki tuzilganiga 1 yil bo‘lgan smeta ishlatilmaydi — qizil bo‘lib turadi.'))];
+  if(ui.smMsg)out.push(h('p',{class:'kmsg',role:'status'},ui.smMsg));
+  /* what to look for */
+  {const need=smNeed(),tot=need.reduce((a,x)=>a+x.c,0),T=smTargets(),list=need.map(x=>Object.assign({},x,{t:T.find(t=>t.k===x.k)})).filter(x=>x.t);
+    const st=x=>{const v=smValid(x.k),o=smetas.some(z=>z.t===x.k&&smState(z).old);return v.length?'ok':o?'old':'need'};
+    const nNeed=list.filter(x=>st(x)!=='ok').length;
+    const fallback=!list.length?LOTCAT.map((c,i)=>({k:'LotNarx!B'+(1+i),c:0,s:[],t:T.find(t=>t.k==='LotNarx!B'+(1+i))})).concat(LOTSITE.map((c,i)=>({k:'LotNarx!B'+(30+i),c:0,s:[],t:T.find(t=>t.k==='LotNarx!B'+(30+i))}))):null;
+    const big=list.filter((x,i)=>i<6||x.c>=tot*0.01).slice(0,15),small=list.length-big.length,shown=fallback||(ui.smAll?list:big);
+    const rows=shown.map(x=>{const s=st(x);return h('li',{class:'smn '+s},h('span',{class:'smst '+(s==='ok'?'ok':s==='old'?'bad':'warn')},s==='ok'?'Bor ✓':s==='old'?'Eskirgan':'Kerak'),
+      h('div',{class:'smnb'},h('b',null,x.t.n),h('div',{class:'fine'},smAsk(x.t)),x.c?h('div',{class:'fine'},'Loyihada: '+x.s.join(', ')+' · '+mln(x.c)+' mln so‘m'+(tot?' ('+nUz(x.c/tot*100,'#,##0.#')+'%)':'')+' · hozirgi narx: '+som(smCurPrice(x.k))+' so‘m'+(x.t.u?' / '+x.t.u:'')):null))});
+    const text=()=>'Kerakli smetalar ('+(V('Jamlama','C5')||'loyiha')+'):\n'+(fallback||list).filter(x=>st(x)!=='ok').map((x,i)=>(i+1)+'. '+smAsk(x.t)).join('\n');
+    out.push(h('section',{class:'card one'},h('h3',null,icon('warn',1),'Hozir qanday smetalar kerak'),
+      h('p',{class:'fine'},fallback?'Loyihada hali hajmlar kiritilmagan. Umumiy kerakli ro‘yxat — bino turlari va hovli ishlari:':'Ochiq loyiha xarajatlari bo‘yicha, eng qimmatidan boshlab. «Kerak» deb turganlarini topib yuklasangiz, narxlar aniqlashadi'+(nNeed?' ('+nNeed+' ta kerak).':' — hammasi bor.')),
+      h('ol',{class:'smneed'},...rows),
+      h('div',{class:'mkrow'},!fallback&&small?h('button',{class:'btn ghost',type:'button',onclick:()=>{ui.smAll=!ui.smAll;render()}},ui.smAll?'Faqat asosiylarini ko‘rsatish':'Yana '+small+' ta kichik ulushdagi material'):null,h('button',{class:'btn',type:'button',onclick:async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(text());b.textContent='Nusxa olindi ✓'}catch(er){ui.smTxt=text();render()}}},icon('doc',1),'Ro‘yxatdan nusxa olish')),
+      ui.smTxt?h('textarea',{class:'in',rows:'6',readonly:true,onfocus:e=>e.target.select()},ui.smTxt):null))}
+  /* upload */
+  out.push(h('section',{class:'card one',id:'smup'},h('h3',null,icon('upload',1),ui.smF&&ui.smF.old?'Smetani tahrirlash':'Smeta yuklash'),
+    ui.smF?smForm():h('div',null,h('label',{class:'smdrop',ondragover:e=>{e.preventDefault();e.currentTarget.classList.add('on')},ondragleave:e=>e.currentTarget.classList.remove('on'),ondrop:e=>{e.preventDefault();e.currentTarget.classList.remove('on');smPick(e.dataTransfer.files[0])}},
+      h('input',{type:'file',id:'smfile',accept:'.xlsx,.xlsm,.xls,.pdf,.doc,.docx,.csv,.jpg,.jpeg,.png,.zip,.rar',onchange:e=>smPick(e.target.files[0])}),icon('upload',1),h('b',null,'Smeta faylini tanlang yoki shu yerga tashlang'),
+      h('span',{class:'fine'},'Excel (.xlsx), PDF, Word, rasm — 12 MB gacha. Excel va Word fayldan summa, sana va nom o‘zi topiladi; PDF va rasmda qo‘lda yoziladi.')))));
+  /* the list */
+  {const all=smetas.slice().sort((a,b)=>b.at-a.at),nOld=all.filter(z=>smState(z).old).length,fil=ui.smFil||'all',show=all.filter(z=>fil==='all'||(fil==='old')===smState(z).old);
+    out.push(h('section',{class:'card one'},h('h3',null,icon('smetalar',1),'Yuklangan smetalar ('+all.length+')'),
+      all.length?h('div',{class:'chips'},[['all','Hammasi ('+all.length+')'],['ok','Amaldagi ('+(all.length-nOld)+')'],['old','Eskirgan ('+nOld+')']].map(([k,l])=>h('button',{class:'chip',type:'button','aria-pressed':String(fil===k),onclick:()=>{ui.smFil=k;render()}},l))):null,
+      all.length?h('div',{class:'smlist'},...show.map(smCard)):h('p',{class:'fine'},'Hali smeta yuklanmagan.')))}
+  return out}
+
 function pricesPage(){
   const B='Baza',sh=SH[B];
   const out=[h('div',{class:'pagehead'},h('h2',null,'Narxlar bazasi',icon('narxlar')),h('p',null,"Hamma bo'limlar narxni shu yerdan oladi. Narxni o'zgartirsangiz, hisob darhol yangilanadi."))];
@@ -1851,7 +2011,7 @@ function pricesPage(){
       h('div',{class:'ds un'},V(B,'D'+r)||''),
       h('div',{class:'pc'},inp,
         h('div',{class:'pmeta'+(stale?' old':'')},h('span',null,dt===null?"sana yo'q":fmtNum(dt,'dd.mm.yyyy')+(stale?' · eskirgan':'')),
-          h('a',{class:'look',href:look,target:'_blank',rel:'noopener noreferrer',title:hasUrl?'Manba saytini ochish':'Internetdan narx qidirish'},'Yangi narx',icon('ext')))),
+          h('a',{class:'look',href:look,target:'_blank',rel:'noopener noreferrer',title:hasUrl?'Manba saytini ochish':'Internetdan narx qidirish'},'Yangi narx',icon('ext'))),smetaHint('Baza!E'+r)),
       selIn(B,'F'+r,{label:nm+' narx holati'})));
   }
   const chips=h('div',{class:'chips'},[''].concat(cats).map(c=>h('button',{class:'chip',type:'button','aria-pressed':String(ui.cat===c),onclick:()=>{ui.cat=c;render()}},c||'Hammasi')));
@@ -2258,8 +2418,8 @@ function lotsSection(){
     all.length?h('div',{class:'areasum'},h('span',null,'LOTlar: ',h('b',null,all.length+' ta')),h('span',null,"Investor mablag'i jami: ",h('b',null,mln(tot)+" mln so'm"))):null);
 }
 function lotRatesCard(){
-  const rows=LOTCAT.map((c,i)=>qrow(c.t,h('div',{class:'qtyin'},numIn('LotNarx','B'+(1+i),{ph:som(c.rate)}),h('span',{class:'unit'},"so'm/m²")),{for:'f-LotNarx-B'+(1+i),icon:'money'}))
-    .concat(LOTSITE.map((c,i)=>qrow(c.t,h('div',{class:'qtyin'},numIn('LotNarx','B'+(30+i),{ph:som(c.rate)}),h('span',{class:'unit'},"so'm")),{for:'f-LotNarx-B'+(30+i),icon:'money'})));
+  const rows=LOTCAT.map((c,i)=>qrow(c.t,h('div',{class:'qtyin'},numIn('LotNarx','B'+(1+i),{ph:som(c.rate)}),h('span',{class:'unit'},"so'm/m²"),smetaHint('LotNarx!B'+(1+i))),{for:'f-LotNarx-B'+(1+i),icon:'money'}))
+    .concat(LOTSITE.map((c,i)=>qrow(c.t,h('div',{class:'qtyin'},numIn('LotNarx','B'+(30+i),{ph:som(c.rate)}),h('span',{class:'unit'},"so'm"),smetaHint('LotNarx!B'+(30+i))),{for:'f-LotNarx-B'+(30+i),icon:'money'})));
   return h('details',{class:'card pr2'},h('summary',null,icon('money',1),"LOT va obyekt hovlisi uchun narxlar (taxminiy — o'zgartirish mumkin)"),
     h('p',{class:'note'},icon('warn',1),"Bu narxlar taxminiy: byudjet obyektlarining e'lon qilingan qiymati (maktab ~3 mln so'm/m²) asosida tijorat binolari uchun chamalangan, manbasi yo'q. Loyiha-smeta yoki pudratchi narxi bilan almashtiring. Yashil hudud, hovuz, yo'l va quyosh paneli narxlari obyektlar hovlisiga ham qo'llanadi."),
     h('div',{class:'qs'},rows));
@@ -4346,6 +4506,9 @@ const PL={img:{},busy:{},err:'',
     if(backend==='gh'){const r=await fetch(ghApi('/contents/renders/'+k+'.enc'),{method:'PUT',headers:ghHead(),body:JSON.stringify({message:'Rasm yuklandi',content:b64e(utf8e(JSON.stringify(await seal(url)))),branch:'data'})});if(!r.ok&&r.status!==422)throw new Error('gh '+r.status);return 'shared'}
     if(backend==='claude'&&db){const C=500000,n=Math.ceil(url.length/C);for(let i=0;i<n;i++)await db.doc('planshet/'+k+'_'+i).set({d:url.slice(i*C,(i+1)*C),n});return 'shared'}
     return 'local'},
+  async del(k){try{const d=await this.open();await new Promise(ok=>{const t=d.transaction('im','readwrite');t.objectStore('im').delete(k);t.oncomplete=ok;t.onerror=ok;t.onabort=ok})}catch(e){}delete this.img[k];
+    try{if(backend==='gh'){const r=await fetch(ghApi('/contents/renders/'+k+'.enc?ref=data'),{headers:Object.assign(ghHead(),{Accept:'application/vnd.github.object+json'}),cache:'no-store'});if(r.ok){const j=await r.json();if(j.sha)await fetch(ghApi('/contents/renders/'+k+'.enc'),{method:'DELETE',headers:ghHead(),body:JSON.stringify({message:'Fayl o‘chirildi',sha:j.sha,branch:'data'})})}}
+      else if(backend==='claude'&&db){const s=await db.doc('planshet/'+k+'_0').get();const n=s.exists?(s.data().n||1):0;for(let i=0;i<n;i++)await db.doc('planshet/'+k+'_'+i).delete()}}catch(e){}},
   async get(k){let v=await this.idbGet(k);if(v)return v;
     try{if(backend==='gh'){const re=await fetch(ghApi('/contents/renders/'+k+'.enc?ref=data'),{headers:Object.assign(ghHead(),{Accept:'application/vnd.github.raw+json'}),cache:'no-store'});
         if(re.ok){v=await unseal(JSON.parse(await re.text()))}
@@ -4988,7 +5151,7 @@ function render(){
   xbCache=null;
   const act=document.activeElement;let id=act&&act.id&&$('main').contains(act)&&!(act.tagName==='SELECT'&&act.id===noRefocus)?act.id:'';noRefocus='';const y=window.scrollY;
   if(!cur){$('proj').textContent='Loyihalar';$('main').replaceChildren(...homePage().filter(Boolean));if(id){const e=$(id);if(e)e.focus({preventScroll:true})}window.scrollTo(0,y);return}
-  const body=page.k==='umumiy'?overviewPage():page.k==='narxlar'?pricesPage():page.k==='obodonlashtirish'?obodPage(page):page.k==='obyektlar'?binoPage(page):page.k==='malumot'?malumotPage(page):page.k==='xarita'?xaritaPage(page):page.k==='davaktiv'?davPage(page):sectionPage(page);
+  const body=page.k==='umumiy'?overviewPage():page.k==='narxlar'?pricesPage():page.k==='obodonlashtirish'?obodPage(page):page.k==='obyektlar'?binoPage(page):page.k==='malumot'?malumotPage(page):page.k==='xarita'?xaritaPage(page):page.k==='davaktiv'?davPage(page):page.k==='smetalar'?smetaPage():sectionPage(page);
   const i=PAGES.indexOf(page),pv=PAGES[i-1],nx=PAGES[i+1];
   body.push(h('nav',{class:'pager','aria-label':"Oldingi va keyingi bo'lim"},
     pv?h('a',{href:'#'+pv.k},h('small',null,'← Oldingi'),h('b',null,pv.name)):h('span'),
@@ -5074,11 +5237,11 @@ async function migrate(d){
   return true;
 }
 async function refresh(){
-  try{let d=await STORE[backend].load();if(await migrate(d))d=await STORE[backend].load();projects=d.projects||{};globalP=d.global||{};loadErr=''}
+  try{let d=await STORE[backend].load();if(await migrate(d))d=await STORE[backend].load();projects=d.projects||{};globalP=d.global||{};smetas=Array.isArray(d.smeta)?d.smeta:[];loadErr=''}
   catch(e){loadErr=e&&(e.status===401||e.status===403)?"Loyihalarni yuklab bo'lmadi: kirish kaliti yaroqsiz yoki muddati tugagan.":"Loyihalarni yuklab bo'lmadi. Internetni tekshirib, qayta urinib ko'ring."}
   loaded=true;if(!cur)render();
 }
-function resetUiState(){Object.assign(ui,{climMsg:'',climErr:false,statMsg:'',statErr:false,statManual:false,kmzMsg:'',kmzErr:false,demMsg:'',demErr:false,popMsg:'',popErr:false,roadMsg:'',roadErr:false,lotOpen:{},lots:0,areas:1,pipes:{},segs:{},objs:{b:1,p:0},zones:1,showAll:{},q:'',cat:'',old:false,pe:null,leave:false,del:null})}
+function resetUiState(){Object.assign(ui,{smF:null,smMsg:'',smErr:'',smDel:null,smTxt:'',climMsg:'',climErr:false,statMsg:'',statErr:false,statManual:false,kmzMsg:'',kmzErr:false,demMsg:'',demErr:false,popMsg:'',popErr:false,roadMsg:'',roadErr:false,lotOpen:{},lots:0,areas:1,pipes:{},segs:{},objs:{b:1,p:0},zones:1,showAll:{},q:'',cat:'',old:false,pe:null,leave:false,del:null})}
 function openProject(id,cells,isDirty){
   cur=id;resetUiState();const p=projects[id];
   const cl=Object.assign({},cells||(p?p.cells:{}));if('Jamlama!C8' in cl){if(!('Jamlama!F12' in cl))cl['Jamlama!F12']=cl['Jamlama!C8'];delete cl['Jamlama!C8']}
